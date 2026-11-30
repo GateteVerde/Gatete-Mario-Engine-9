@@ -24,9 +24,6 @@ if (freeze == false) {
 			alarm[1] = 360;
 		}
 	}
-	
-	//Do a float movement
-	yspeed += (y < ystart) ? 0.01 : -0.01;
 
 	//Slowdown horizontal speed
 	xspeed = max(0.025, abs(xspeed)-0.025)*sign(xspeed);
@@ -36,13 +33,31 @@ if (freeze == false) {
 	
 		enemy_angle += 10;
 		enemy_scale -= 0.02;
-		if (enemy_scale < 0) {
+		if (enemy_scale < 0.01) {
 		
 			enemy_scale = 0;
 			capture = 2;
 		}
 	}
 
+#endregion
+
+#region PHYSICS
+
+	//Slope Ceiling Collision
+	while (collision_rectangle(bbox_left - xspeed, bbox_top, bbox_right + xspeed, bbox_top, obj_slopeparent_ceiling, 1, 0)) {
+	
+		y++;
+	}
+
+	//NPC Wall & Ceiling
+	ai_npc_wall(0);
+	ai_npc_ceiling(0);
+
+	//Climb Up Slopes
+	while (collision_rectangle(bbox_left, bbox_bottom, bbox_right, bbox_bottom, obj_semisolid, 0, 0))
+	|| (collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom, obj_slopeparent, 1, 1)) 
+		y--;
 #endregion
 
 //Destroy when outside the view

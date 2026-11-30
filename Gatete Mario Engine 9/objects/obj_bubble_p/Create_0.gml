@@ -3,9 +3,6 @@
 //Inherit event from parent
 event_inherited();
 
-//Set the vertical motion
-yspeed = -0.25;
-
 //Scale
 scale = 0.1;
 
