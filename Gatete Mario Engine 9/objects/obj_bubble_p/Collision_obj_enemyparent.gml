@@ -7,7 +7,7 @@ exit;
 //If this bubble has not captured an enemy
 if ((capture == 0) && (ready == 1)) {
 
-	//If the enemy is vulnerable
+	//If the enemy is vulnerable, capture the enemy
 	if (other.vulnerable < 2) {
 	
 		//Play 'Magic' sound
@@ -16,9 +16,6 @@ if ((capture == 0) && (ready == 1)) {
 		//Capture
 		capture = 1;
 		
-		//Set the enemy sprite
-		enemy_spr = other.sprite_index;
-		
 		//Create smoke effect on enemy
 		instance_create_depth(round(other.bbox_left + other.bbox_right) / 2, round(other.bbox_top + other.bbox_bottom) / 2, -6, obj_smoke);
 		
@@ -26,7 +23,7 @@ if ((capture == 0) && (ready == 1)) {
 		with (other) instance_destroy();
 	}
 
-	//If the enemy
+	//If the enemy is not vulnerable, pop the bubble.
 	else
 		alarm[1] = 1;
 }

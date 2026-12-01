@@ -10,7 +10,7 @@ if (freeze == false) {
 #region SCALE / MOTION
 
 	//Increase scale
-	scale += 0.0324;
+	scale += 0.05;
 	if (scale > 1) {
 		
 		//Prevent scaling up
@@ -26,18 +26,24 @@ if (freeze == false) {
 	}
 
 	//Slowdown horizontal speed
-	xspeed = max(0.025, abs(xspeed)-0.025)*sign(xspeed);
+	xspeed = max(0.0324, abs(xspeed)-0.0324)*sign(xspeed);
+	if ((xspeed < 0.05) && (xspeed > -0.05))
+		xspeed = 0;
 	
-	//Manage scale
-	if (capture == 1) {
+	//Start floating up when horizontal speed is 0
+	if (xspeed == 0) {
 	
-		enemy_angle += 10;
-		enemy_scale -= 0.02;
-		if (enemy_scale < 0.01) {
+		//If the bubble is not floating
+		if (floatready == 0) {
 		
-			enemy_scale = 0;
-			capture = 2;
+			yspeed = -0.25;
+			ynew = y;
+			floatready = 1;
 		}
+		
+		//Otherwise, bob up and down
+		else
+			yspeed += (y < ynew) ? 0.01 : -0.01;
 	}
 
 #endregion
