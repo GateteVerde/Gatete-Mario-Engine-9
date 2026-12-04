@@ -104,29 +104,65 @@ if (!flying)
             else {
                             
                 //If the P-Meter is filled up.
-                if (run)
-                    xspeedmax = global.physics[global.player].phy_xspeed_full;
+                if (run) {
+					
+					//If Mario is under the effects of invincibility
+					if (instance_exists(obj_invincibility))
+						xspeedmax = (global.physics[global.player].phy_xspeed_full * 1.13);
+					else
+						xspeedmax = global.physics[global.player].phy_xspeed_full;
+				}
                 
                 //Otherwise, if the P-Meter is not filled up.
-                else    
-                    xspeedmax = global.physics[global.player].phy_xspeed_max;                
+                else {
+					
+					//If Mario is under the effects of invincbility
+					if (instance_exists(obj_invincibility))
+						xspeedmax = (global.physics[global.player].phy_xspeed_max * 1.13);
+					else
+						xspeedmax = global.physics[global.player].phy_xspeed_max;  
+				}
             }
         }
 		
-		//If Mario does have the Tiny powerup
-		else if ((global.powerup == cs_tiny) || (global.powerup == cs_mega))
-			xspeedmax = global.physics[global.player].phy_xspeed_max;
+		//If Mario does have the Tiny or the Mega powerup
+		else if ((global.powerup == cs_tiny) || (global.powerup == cs_mega)) {
+			
+			//If Mario does have the Tiny powerup
+			if (global.powerup == cs_tiny) {
+			
+				//If Mario is under the effects of invincibility
+				if (instance_exists(obj_invincibility))
+					xspeedmax = (global.physics[global.player].phy_xspeed_max * 1.13);
+				else
+					xspeedmax = global.physics[global.player].phy_xspeed_max;				
+			}
+			else
+				xspeedmax = global.physics[global.player].phy_xspeed_max;
+		}
         
         //Otherwise, if Mario does not have the frog, tiny or mega powerup
         else {
             
             //If the P-Meter is filled up.
-            if (run) 
-                xspeedmax = global.physics[global.player].phy_xspeed_full;
+            if (run) {
+				
+				//If Mario is under the effects of invincibility
+				if (instance_exists(obj_invincibility))
+					xspeedmax = (global.physics[global.player].phy_xspeed_full * 1.13);
+				else
+					xspeedmax = global.physics[global.player].phy_xspeed_full;
+			}
             
             //Otherwise, if the P-Meter is not filled up.
-            else    
-                xspeedmax = global.physics[global.player].phy_xspeed_max;
+            else {
+
+				//If Mario is under the effects of invincbility
+				if (instance_exists(obj_invincibility))
+					xspeedmax = (global.physics[global.player].phy_xspeed_max * 1.13);
+				else
+					xspeedmax = global.physics[global.player].phy_xspeed_max;
+			}
         }
     }               
     
