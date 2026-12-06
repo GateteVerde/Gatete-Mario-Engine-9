@@ -681,7 +681,7 @@ if (xspeed > 0) {
 	var rp = collision_rectangle(bbox_right, bbox_top+4, bbox_right+1, bbox_bottom-5, obj_platformparent, 1, 0);
 	
 	//If there's a wall on the right
-	if ((global.powerup == cs_tiny) && (collision_rectangle(bbox_right, bbox_top+4, bbox_right+1, bbox_bottom-5, obj_solid, 1, 0))) 
+	if ((global.powerup == cs_tiny) && (collision_rectangle(bbox_right, bbox_top, bbox_right+1, bbox_bottom-5, obj_solid, 1, 0))) 
 	|| (((global.powerup != cs_tiny) && (collision_rectangle(bbox_right, bbox_top+4, bbox_right+1, bbox_bottom+ismega, obj_solid, 1, 0)))) {
 		
 		//Check for a block
@@ -795,7 +795,7 @@ else if (xspeed < 0) {
 	var lp = collision_rectangle(bbox_left-1, bbox_top+4, bbox_left, bbox_bottom-5, obj_platformparent, 1, 0);
 	
 	//If there's a wall on the left
-	if ((global.powerup == cs_tiny) && (collision_rectangle(bbox_left-1, bbox_top+4, bbox_left, bbox_bottom-5, obj_solid, 1, 0))) 
+	if ((global.powerup == cs_tiny) && (collision_rectangle(bbox_left-1, bbox_top, bbox_left, bbox_bottom-5, obj_solid, 1, 0))) 
 	|| (((global.powerup != cs_tiny) && (collision_rectangle(bbox_left-1, bbox_top+4, bbox_left, bbox_bottom+ismega, obj_solid, 1, 0)))) {
 		
 		//Check for a block
@@ -901,22 +901,25 @@ else if (xspeed < 0) {
 			x++;
 	}
 }
+
+//Check if Mario is tiny
+var tiny = (global.powerup = cs_tiny) ? -2 : -1;
 	
 //If moving upwards
 if (yspeed < 0)
-&& (collision_rectangle(bbox_left, bbox_top - 1, bbox_right, bbox_top+4, obj_solid, 1, 0))
+&& (collision_rectangle(bbox_left, bbox_top + tiny, bbox_right, bbox_top+4, obj_solid, 1, 0))
 && (!collision_point(x, y + 8, obj_mblock, 1, 0)) { 
 		
 	//Check for a block above
-	var block_u = collision_rectangle(bbox_left, bbox_top - 1, bbox_right, bbox_top+4, obj_blockparent, 0, 0);
+	var block_u = collision_rectangle(bbox_left, bbox_top + tiny, bbox_right, bbox_top+4, obj_blockparent, 0, 0);
 	
 	//Check for a bridge above
-	var bridge_u = collision_rectangle(bbox_left, bbox_top - 1, bbox_right, bbox_top+4, obj_platform_bridge, 0, 0);
+	var bridge_u = collision_rectangle(bbox_left, bbox_top + tiny, bbox_right, bbox_top+4, obj_platform_bridge, 0, 0);
 	
 	//Prevent the player from getting stuck on a ceiling when jumping/climbing
 	if (state > playerstate.walk) {
 			
-		while (collision_rectangle(bbox_left, bbox_top - 1, bbox_right, bbox_top + 1, obj_solid, 1, 0))
+		while (collision_rectangle(bbox_left, bbox_top + tiny, bbox_right, bbox_top + 1, obj_solid, 1, 0))
 			y++;
 	}
 		
