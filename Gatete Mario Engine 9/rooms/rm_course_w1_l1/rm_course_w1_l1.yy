@@ -183,7 +183,6 @@
     {"name":"inst_6E60E5E0","path":"rooms/rm_course_w1_l1/rm_course_w1_l1.yy",},
     {"name":"inst_50D40DC3","path":"rooms/rm_course_w1_l1/rm_course_w1_l1.yy",},
     {"name":"inst_1284735","path":"rooms/rm_course_w1_l1/rm_course_w1_l1.yy",},
-    {"name":"inst_1767EE58","path":"rooms/rm_course_w1_l1/rm_course_w1_l1.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -398,10 +397,6 @@
         {"$GMRInstance":"v4","%Name":"inst_6E60E5E0","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6E60E5E0","objectId":{"name":"obj_coin","path":"objects/obj_coin/obj_coin.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":304.0,"y":368.0,},
         {"$GMRInstance":"v4","%Name":"inst_50D40DC3","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_50D40DC3","objectId":{"name":"obj_coin","path":"objects/obj_coin/obj_coin.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":288.0,"y":384.0,},
         {"$GMRInstance":"v4","%Name":"inst_1284735","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1284735","objectId":{"name":"obj_coin","path":"objects/obj_coin/obj_coin.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":304.0,"y":384.0,},
-        {"$GMRInstance":"v4","%Name":"inst_1767EE58","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1767EE58","objectId":{"name":"obj_qblock_double","path":"objects/obj_qblock_double/obj_qblock_double.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_qblock_double","path":"objects/obj_qblock_double/obj_qblock_double.yy",},"propertyId":{"name":"sprout[0]","path":"objects/obj_qblock_double/obj_qblock_double.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"cs_tiny",},
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_qblock_double","path":"objects/obj_qblock_double/obj_qblock_double.yy",},"propertyId":{"name":"sprout[1]","path":"objects/obj_qblock_double/obj_qblock_double.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"cs_tiny",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":160.0,"y":352.0,},
       ],"layers":[],"name":"Main","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tileset","depth":100,"effectEnabled":true,"effectType":"none","gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tileset","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":27,"SerialiseWidth":196,"TileCompressedData":[
           -20,0,-176,-2147483648,-20,0,-176,-2147483648,-20,0,-176,-2147483648,-20,0,-176,-2147483648,-20,0,-176,
